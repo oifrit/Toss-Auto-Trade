@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T18:35:12.219978",
+  "updated_at": "2026-12-02T06:55:07.080428",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -246,27 +246,20 @@
         {
           "date": "2026-12-01",
           "total_assets": 5399.98
+        },
+        {
+          "date": "2026-12-02",
+          "total_assets": 5399.98
         }
       ],
       "label": "dSuf(Toss)",
       "total_invest": 5399.98,
       "total_bought": 0,
-      "cash": 5356.42,
-      "pending_amount": 43.56,
+      "cash": 5399.98,
+      "pending_amount": 0.0,
       "buffer_usd": 0,
       "tiers": [],
-      "pending_order": {
-        "order_id": "v8SiG69WslKaUoPBbT-4G_ItVj2C2tLZWozXP1L8dWMSzgbolJLRFmeE368APT3n",
-        "quantity": 1,
-        "order_price_used": 43.56,
-        "mode": "A",
-        "hold_limit_at_buy": 10,
-        "sell_rate_at_buy": 0.15,
-        "t1": true,
-        "t1_prev_close": 39.6,
-        "t1_cut": 0.03,
-        "t1_virt_if_in": 108.0
-      }
+      "pending_order": null
     }
   },
   "p458dsuf": {
@@ -2817,5 +2810,5 @@
       }
     ]
   },
-  "usd_krw_rate": 1327.4
+  "usd_krw_rate": 1330.0
 }
