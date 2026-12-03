@@ -67,6 +67,7 @@ section.panel:first-of-type { border-top: none; padding-top: 0; }
 }
 .metrics.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .metrics.cols-3 .value { font-size: 13px; }
+.metrics.cols-5 { grid-template-columns: repeat(5, 1fr); }  /* 2026-12-03: VR 타일 추가 */
 .metric {
   background: var(--bg);
   padding: 12px 8px;
@@ -131,10 +132,11 @@ footer {
   <!-- p458/dSuf/dSuf(Toss) 비교 뷰 -->
   <div id="view-p458dsuf">
     <section class="panel">
-      <div class="metrics">
+      <div class="metrics cols-5">
         <div class="metric gold"><p class="label">dSuf(Toss)</p><p class="value" id="pd-dsuf-toss">-</p></div>
         <div class="metric blue"><p class="label">p458</p><p class="value" id="pd-p458">-</p></div>
         <div class="metric red"><p class="label">dSuf</p><p class="value" id="pd-dsuf">-</p></div>
+        <div class="metric teal"><p class="label">VR</p><p class="value" id="pd-vr">-</p></div>
         <div class="metric violet"><p class="label">총자산</p><p class="value" id="pd-total">-</p></div>
       </div>
     </section>
@@ -270,6 +272,17 @@ function renderP458Dsuf() {
   document.getElementById('pd-p458').innerHTML = last ? withPct(last.p458, first.p458) : '-';
   document.getElementById('pd-dsuf').innerHTML = last ? withPct(last.dsuf, first.dsuf) : '-';
   document.getElementById('pd-total').innerHTML = last ? withPct(last.total, first.total) : '-';
+
+  // 2026-12-03: VR 타일 — acct.xlsx "VR" 칼럼(장부가). VR은 12/3 시작이라 9/21이 아니라 자기 첫 값 기준 %.
+  const vrVals = history.map(h => h.vr).filter(v => v !== null && v !== undefined);
+  const pdVrEl = document.getElementById('pd-vr');
+  if (vrVals.length) {
+    pdVrEl.innerHTML = withPct(vrVals[vrVals.length - 1], vrVals[0]);
+  } else if (currentData.vr && currentData.vr.latest) {
+    pdVrEl.innerHTML = fmtMoney(currentData.vr.latest.total);
+  } else {
+    pdVrEl.textContent = '-';
+  }
 
   // dSuf(Toss) 타일: $금액 뒤에 (B:버퍼)(9/21기준 누적수익률)(보유 티어수)를 작은 글씨로 붙여서 표기.
   // 수익률은 p458/dSuf와 동일하게 p458dsuf.history[].dsuf_toss(acct.xlsx "dSuf(Toss)" 컬럼,
