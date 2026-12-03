@@ -3100,5 +3100,41 @@
       }
     ]
   },
-  "usd_krw_rate": 1322.0
+  "usd_krw_rate": 1322.0,
+  "vr": {
+    "history": [
+      {
+        "date": "2026-12-03",
+        "total": 253.47,
+        "eval": 160.95,
+        "cash": 92.52,
+        "v": 152.27,
+        "lo": 129.43,
+        "hi": 175.11,
+        "principal": 252.19,
+        "close": 53.65
+      }
+    ],
+    "latest": {
+      "date": "2026-12-03",
+      "qty": 3,
+      "avg": 53.41,
+      "price": 53.65,
+      "eval": 160.95,
+      "cash": 92.52,
+      "total": 253.47,
+      "v": 152.27,
+      "band": 0.15,
+      "budget_left": 42.6,
+      "prepaid": 99.92,
+      "flow_accum": 0.0,
+      "principal": 252.19,
+      "cycle_start": "2026-12-03",
+      "mode": "적립식",
+      "pool_limit": 0.75,
+      "g": 10,
+      "deposit": 100
+    },
+    "updated_at": "2026-12-04T07:05:12.792605"
+  }
 }
