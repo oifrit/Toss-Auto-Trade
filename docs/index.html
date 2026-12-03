@@ -146,6 +146,7 @@ footer {
         <span><i style="background:#c9a227"></i>dSuf(Toss)</span>
         <span><i style="background:#5b8fd6"></i>p458</span>
         <span><i style="background:#c1554b"></i>dSuf</span>
+        <span><i style="background:#4fb3a5"></i>VR</span>
         <span><i style="background:#8a7fd6"></i>Total</span>
         <span><i style="background:#8b909c"></i>SOXL</span>
       </div>
@@ -294,6 +295,8 @@ function renderP458Dsuf() {
   const p458Pct = toPctSeries(history.map(h => h.p458));
   const dsufPct = toPctSeries(history.map(h => h.dsuf));
   const dsufTossPct = toPctSeries(history.map(h => h.dsuf_toss !== undefined ? h.dsuf_toss : null));
+  // 2026-12-03: acct.xlsx "VR" 칼럼(메리츠 TQQQ VR). 시작일(12/3) 이전은 null → 자기 첫 값 기준 %.
+  const vrPct = toPctSeries(history.map(h => (h.vr !== undefined ? h.vr : null)));
   const totalPct = toPctSeries(history.map(h => h.total));
   const soxlPct = toPctSeries(labels.map(d => soxlMap[d] !== undefined ? soxlMap[d] : null));
 
@@ -302,6 +305,7 @@ function renderP458Dsuf() {
     p458: history.map(h => h.p458),
     dSuf: history.map(h => h.dsuf),
     'dSuf(Toss)': history.map(h => h.dsuf_toss !== undefined ? h.dsuf_toss : null),
+    VR: history.map(h => (h.vr !== undefined ? h.vr : null)),
     Total: history.map(h => h.total),
     SOXL: labels.map(d => soxlMap[d] !== undefined ? soxlMap[d] : null),
   };
@@ -339,6 +343,7 @@ function renderP458Dsuf() {
         { label: 'dSuf(Toss)', data: dsufTossPct, borderColor: '#c9a227', pointRadius: 0, borderWidth: 1, borderDash: [2,2], tension: 0.2 },
         { label: 'p458', data: p458Pct, borderColor: '#5b8fd6', pointRadius: 0, borderWidth: 1, borderDash: [2,2], tension: 0.2 },
         { label: 'dSuf', data: dsufPct, borderColor: '#c1554b', pointRadius: 0, borderWidth: 1, borderDash: [2,2], tension: 0.2 },
+        { label: 'VR', data: vrPct, borderColor: '#4fb3a5', pointRadius: 0, borderWidth: 1, borderDash: [2,2], tension: 0.2, spanGaps: false },
         { label: 'Total', data: totalPct, borderColor: '#8a7fd6', pointRadius: 0, borderWidth: 1.5, tension: 0.2 },
         { label: 'SOXL', data: soxlPct, borderColor: '#8b909c', pointRadius: 0, borderWidth: 1, borderDash: [2,2], tension: 0.2 },
       ]
