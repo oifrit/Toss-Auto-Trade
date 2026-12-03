@@ -163,6 +163,31 @@ footer {
     </section>
   </div>
 
+  <!-- 2026-12-03: VR(메리츠, TQQQ 라오어 밸류 리밸런싱) — SOXL 전략들과 종목·구조가 달라 별도 패널.
+       상단 해외 총자산에는 합산하지만 위 SOXL 비교/총자산(예상 띠) 차트에는 넣지 않는다. -->
+  <div id="view-vr" style="display:none">
+    <section class="panel">
+      <h2 class="section-title">VR · 메리츠 TQQQ <span id="vr-mode" style="font-family:var(--mono); font-size:11px;"></span></h2>
+      <div class="metrics">
+        <div class="metric teal"><p class="label">VR 총자산</p><p class="value" id="vr-total">-</p></div>
+        <div class="metric gold"><p class="label">평가금</p><p class="value" id="vr-eval">-</p></div>
+        <div class="metric blue"><p class="label">Pool(현금)</p><p class="value" id="vr-cash">-</p></div>
+        <div class="metric violet"><p class="label">V · 밴드</p><p class="value" id="vr-v">-</p></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">평가금 vs 목표 V 밴드 ($)</h2>
+      <div class="chart-wrap"><canvas id="vr-chart"></canvas></div>
+      <div class="legend-row">
+        <span><i style="background:#c9a227"></i>평가금</span>
+        <span><i style="background:#8a7fd6"></i>V</span>
+        <span><i style="background:rgba(138,127,214,0.25)"></i>밴드 ±15%</span>
+        <span><i style="background:#4fb3a5"></i>총자산</span>
+        <span><i style="background:#8b909c"></i>원금</span>
+      </div>
+    </section>
+  </div>
+
   <footer>oifrit/Toss-Auto-Trade</footer>
 </div>
 
@@ -518,6 +543,77 @@ function renderTotalAssetChart() {
   });
 }
 
+let vrChart = null;
+function renderVR() {
+  const vr = currentData.vr;
+  if (!vr || !vr.latest) return;
+  document.getElementById('view-vr').style.display = '';
+  const L = vr.latest;
+  const pnl = L.total - (L.principal || 0);
+  const pnlPct = L.principal ? (pnl / L.principal * 100) : 0;
+  const sgn = (x) => x >= 0 ? '+' : '';
+  document.getElementById('vr-mode').textContent =
+    `${L.mode}${L.deposit ? ' $' + L.deposit + '/2주' : ''} · G ${L.g} · 한도 ${Math.round(L.pool_limit * 100)}% · 사이클 ${L.cycle_start}~`;
+  document.getElementById('vr-total').innerHTML =
+    `${fmtMoney(L.total)} <span class="sub">원금 ${fmtMoney(L.principal || 0)} (${sgn(pnl)}${Math.round(pnl).toLocaleString('en-US')}, ${sgn(pnlPct)}${pnlPct.toFixed(1)}%)</span>`;
+  document.getElementById('vr-eval').innerHTML =
+    `${fmtMoney(L.eval)} <span class="sub">${L.qty}주 × $${(L.price || 0).toFixed(2)}</span>`;
+  document.getElementById('vr-cash').innerHTML =
+    `${fmtMoney(L.cash)} <span class="sub">한도 ${fmtMoney(L.budget_left)}${L.prepaid ? ' · 선납 ' + fmtMoney(L.prepaid) : ''}</span>`;
+  const lo = L.v * (1 - L.band), hi = L.v * (1 + L.band);
+  const pos = L.v ? (L.eval / L.v - 1) * 100 : 0;
+  const where = L.eval < lo ? '하단 아래' : (L.eval > hi ? '상단 위' : '밴드 안');
+  document.getElementById('vr-v').innerHTML =
+    `${fmtMoney(L.v)} <span class="sub">${fmtMoney(lo)}~${fmtMoney(hi)} · ${sgn(pos)}${pos.toFixed(1)}% ${where}</span>`;
+
+  const h = vr.history || [];
+  const labels = h.map(x => x.date);
+  const ctx = document.getElementById('vr-chart');
+  if (vrChart) vrChart.destroy();
+  vrChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: '밴드하단', data: h.map(x => x.lo), borderWidth: 0, pointRadius: 0, fill: false, _band: true },
+        { label: '밴드상단', data: h.map(x => x.hi), borderWidth: 0, pointRadius: 0, fill: '-1', backgroundColor: 'rgba(138,127,214,0.15)', _band: true },
+        { label: 'V', data: h.map(x => x.v), borderColor: '#8a7fd6', borderWidth: 1.2, borderDash: [4,3], pointRadius: 0, stepped: true },
+        { label: '평가금', data: h.map(x => x.eval), borderColor: '#c9a227', borderWidth: 1.5, pointRadius: h.length < 30 ? 2 : 0, tension: 0.2 },
+        { label: '총자산', data: h.map(x => x.total), borderColor: '#4fb3a5', borderWidth: 1, pointRadius: 0, tension: 0.2 },
+        { label: '원금', data: h.map(x => x.principal), borderColor: '#8b909c', borderWidth: 1, borderDash: [2,2], pointRadius: 0, stepped: true },
+      ]
+    },
+    plugins: [monthDividerPluginFor(labels)],
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          filter: (item) => !item.dataset._band,
+          callbacks: {
+            label: (item) => {
+              const x = h[item.dataIndex];
+              if (item.dataset.label === 'V') return `V: ${fmtMoney(x.v)} (밴드 ${fmtMoney(x.lo)}~${fmtMoney(x.hi)})`;
+              return `${item.dataset.label}: ${fmtMoney(item.parsed.y)}`;
+            },
+            afterBody: (items) => {
+              const x = h[items[0].dataIndex];
+              return x.close ? [`TQQQ $${x.close.toFixed(2)}`] : [];
+            },
+          },
+        },
+      },
+      scales: {
+        x: { display: true, grid: { display: false },
+             ticks: { color: '#8b909c', font: { family: 'JetBrains Mono', size: 10 }, autoSkip: false, maxRotation: 0,
+                      callback: monthTickCallback(labels) } },
+        y: { display: true, grid: { color: 'rgba(255,255,255,0.05)' },
+             ticks: { color: '#8b909c', font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => fmtMoney(v), maxTicksLimit: 5 } },
+      },
+    }
+  });
+}
+
 fetch('./data.json?_=' + Date.now())
   .then(r => r.json())
   .then(data => {
@@ -525,6 +621,7 @@ fetch('./data.json?_=' + Date.now())
     document.getElementById('updated').textContent = '업데이트: ' + new Date(data.updated_at).toLocaleString('ko-KR');
 
     if (data.p458dsuf) renderP458Dsuf();
+    if (data.vr) renderVR();
     if (data.p458dsuf) {
       renderTotalAssetChart();
       // 예상 띠는 별도 파일 — 없거나 실패해도 기존 그래프는 그대로
@@ -545,7 +642,10 @@ fetch('./data.json?_=' + Date.now())
     const pdLatestRaw = (data.p458dsuf && data.p458dsuf.latest_raw) || [];
     const pdLatest = pdLatestRaw.length ? pdLatestRaw[pdLatestRaw.length - 1] : null;
     const pdP458DsufOnly = pdLatest ? (pdLatest.p458 + pdLatest.dsuf) : 0;
-    const grandTotalUsd = dsufTossTotalInvest + pdP458DsufOnly;
+    // 2026-12-03: VR(메리츠 TQQQ) 계좌도 해외 총자산에 합산(토스→메리츠 이체가 총자산에서 상쇄되도록)
+    const vrLatest = (data.vr && data.vr.latest) || null;
+    const vrTotal = vrLatest ? vrLatest.total : 0;
+    const grandTotalUsd = dsufTossTotalInvest + pdP458DsufOnly + vrTotal;
     const grandEl = document.getElementById('grand-total');
 
     // 전일 대비 변동분: 각 계좌 히스토리의 마지막 두 스냅샷 차이를 더함
@@ -558,7 +658,9 @@ fetch('./data.json?_=' + Date.now())
       ? (pdLatestRaw[pdLatestRaw.length - 1].p458 + pdLatestRaw[pdLatestRaw.length - 1].dsuf)
         - (pdLatestRaw[pdLatestRaw.length - 2].p458 + pdLatestRaw[pdLatestRaw.length - 2].dsuf)
       : 0;
-    const grandDelta = dsufTossDelta + pdDelta;
+    const vrHist = (data.vr && data.vr.history) || [];
+    const vrDelta = vrHist.length >= 2 ? vrHist[vrHist.length - 1].total - vrHist[vrHist.length - 2].total : 0;
+    const grandDelta = dsufTossDelta + pdDelta + vrDelta;
     const deltaSign = grandDelta > 0 ? '+' : '';
     // 국내 증시 관행: 상승(+)은 빨강, 하락(-)은 파랑
     const deltaColor = grandDelta > 0 ? 'var(--red)' : (grandDelta < 0 ? 'var(--blue)' : 'var(--text-dim)');
