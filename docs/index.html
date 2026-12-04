@@ -174,7 +174,7 @@ footer {
       <div class="metrics">
         <div class="metric teal"><p class="label">VR 총자산</p><p class="value" id="vr-total">-</p></div>
         <div class="metric gold"><p class="label">평가금</p><p class="value" id="vr-eval">-</p></div>
-        <div class="metric blue"><p class="label">Pool(현금)</p><p class="value" id="vr-cash">-</p></div>
+        <div class="metric blue"><p class="label">현금 · 대기금</p><p class="value" id="vr-cash">-</p></div>
         <div class="metric violet"><p class="label">V · 밴드</p><p class="value" id="vr-v">-</p></div>
       </div>
     </section>
@@ -576,8 +576,11 @@ function renderVR() {
     `${fmtMoney(L.total)} <span class="sub">원금 ${fmtMoney(L.principal || 0)} (${sgn(pnl)}${Math.round(pnl).toLocaleString('en-US')}, ${sgn(pnlPct)}${pnlPct.toFixed(1)}%)</span>`;
   document.getElementById('vr-eval').innerHTML =
     `${fmtMoney(L.eval)} <span class="sub">${L.qty}주 × $${(L.price || 0).toFixed(2)}</span>`;
+  // 2026-12-04: 현금 = VR Pool(V·한도 계산용 장부) + 적립 대기금(사이클마다 적립금만큼 VR Pool로 넘어감)
+  const vpool = (L.vpool !== undefined && L.vpool !== null) ? L.vpool : (L.cash - (L.prepaid || 0));
+  const reserve = L.cash - vpool;
   document.getElementById('vr-cash').innerHTML =
-    `${fmtMoney(L.cash)} <span class="sub">한도 ${fmtMoney(L.budget_left)}${L.prepaid ? ' · 선납 ' + fmtMoney(L.prepaid) : ''}</span>`;
+    `${fmtMoney(L.cash)} <span class="sub">대기금 ${fmtMoney(reserve)} · VR Pool ${fmtMoney(vpool)} · 한도 ${fmtMoney(L.budget_left)}</span>`;
   const lo = L.v * (1 - L.band), hi = L.v * (1 + L.band);
   const pos = L.v ? (L.eval / L.v - 1) * 100 : 0;
   const where = L.eval < lo ? '하단 아래' : (L.eval > hi ? '상단 위' : '밴드 안');
