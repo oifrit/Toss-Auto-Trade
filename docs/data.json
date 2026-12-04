@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T18:35:21.597334",
+  "updated_at": "2026-12-05T06:55:08.399183",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -258,13 +258,17 @@
         {
           "date": "2026-12-04",
           "total_assets": 5147.79
+        },
+        {
+          "date": "2026-12-05",
+          "total_assets": 5146.73
         }
       ],
       "label": "dSuf(Toss)",
-      "total_invest": 5147.79,
-      "total_bought": 42.1,
-      "cash": 3799.34,
-      "pending_amount": 1306.35,
+      "total_invest": 5146.73,
+      "total_bought": 1111.7,
+      "cash": 4035.03,
+      "pending_amount": 0.0,
       "buffer_usd": 0,
       "tiers": [
         {
@@ -275,21 +279,24 @@
           "_hold_limit_at_buy": 10,
           "sell_target": 48.415,
           "order_id": "v8SiG69WslKaUoPBbT-4GyEYGWt2sv6uUKYFHQoGfAY-T88wS9c4K8OZfl_FxG2M",
-          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4Gwm-MPr1xHBoZ-_PwPayhezOGBKi-ohbBTWQ5-D9Aj_m",
+          "pending_sell_order_id": null,
           "t1_chased": false,
           "t1_virt": 108.04,
-          "held_days": 1,
-          "pending_sell_is_moc": false
+          "held_days": 2
+        },
+        {
+          "quantity": 28.0,
+          "buy_price": 38.2,
+          "buy_date": "2026-12-04",
+          "mode": "A",
+          "_hold_limit_at_buy": 10,
+          "sell_target": 43.93,
+          "order_id": "v8SiG69WslKaUoPBbT-4Gwm-MPr1xHBoZ-_PwPayheyguE37-X6z2CsoquUHFF-z",
+          "pending_sell_order_id": null,
+          "held_days": 0
         }
       ],
-      "pending_order": {
-        "order_id": "v8SiG69WslKaUoPBbT-4Gwm-MPr1xHBoZ-_PwPayheyguE37-X6z2CsoquUHFF-z",
-        "quantity": 28,
-        "order_price_used": 46.6555,
-        "mode": "A",
-        "hold_limit_at_buy": 10,
-        "sell_rate_at_buy": 0.15
-      }
+      "pending_order": null
     }
   },
   "p458dsuf": {
@@ -3108,7 +3115,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1325.78,
+  "usd_krw_rate": 1320.3,
   "vr": {
     "history": [
       {
