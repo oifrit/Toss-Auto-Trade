@@ -3251,29 +3251,40 @@
         "hi": 230.45,
         "principal": 260.19,
         "close": 48.0893
+      },
+      {
+        "date": "2026-12-09",
+        "total": 291.78,
+        "eval": 198.4,
+        "cash": 93.38,
+        "v": 200.39,
+        "lo": 170.33,
+        "hi": 230.45,
+        "principal": 300.19,
+        "close": 49.6
       }
     ],
     "latest": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "qty": 4,
       "avg": 52.09,
-      "price": 48.09,
-      "eval": 192.36,
-      "cash": 53.38,
-      "total": 245.74,
+      "price": 49.6,
+      "eval": 198.4,
+      "cash": 93.38,
+      "total": 291.78,
       "v": 200.39,
       "band": 0.15,
       "budget_left": 42.6,
-      "prepaid": 60.78,
+      "prepaid": 100.78,
       "vpool": -7.4,
       "flow_accum": 0.0,
-      "principal": 260.19,
+      "principal": 300.19,
       "cycle_start": "2026-12-03",
       "mode": "적립식",
       "pool_limit": 0.75,
       "g": 10,
       "deposit": 100
     },
-    "updated_at": "2026-12-09T07:05:13.869963"
+    "updated_at": "2026-12-10T07:05:15.622914"
   }
 }
