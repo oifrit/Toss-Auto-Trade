@@ -567,13 +567,17 @@ function renderVR() {
   if (!vr || !vr.latest) return;
   document.getElementById('view-vr').style.display = '';
   const L = vr.latest;
-  const pnl = L.total - (L.principal || 0);
+  // 2026-12-15 사용자: VR 총자산 = 장부가(보유수량×평단 + 현금, acct.xlsx "VR" 칼럼과 같음)
+  const bookOf = (x) => (x.book !== undefined && x.book !== null) ? x.book : x.total;
+  const Lbook = (L.book !== undefined && L.book !== null) ? L.book
+    : ((L.qty !== undefined && L.avg !== undefined) ? L.qty * L.avg + L.cash : L.total);
+  const pnl = Lbook - (L.principal || 0);
   const pnlPct = L.principal ? (pnl / L.principal * 100) : 0;
   const sgn = (x) => x >= 0 ? '+' : '';
   document.getElementById('vr-mode').textContent =
     `${L.mode}${L.deposit ? ' $' + L.deposit + '/2주' : ''} · G ${L.g} · 한도 ${Math.round(L.pool_limit * 100)}% · 사이클 ${L.cycle_start}~`;
   document.getElementById('vr-total').innerHTML =
-    `${fmtMoney(L.total)} <span class="sub">원금 ${fmtMoney(L.principal || 0)} (${sgn(pnl)}${Math.round(pnl).toLocaleString('en-US')}, ${sgn(pnlPct)}${pnlPct.toFixed(1)}%)</span>`;
+    `${fmtMoney(Lbook)} <span class="sub">원금 ${fmtMoney(L.principal || 0)} (${sgn(pnl)}${Math.round(pnl).toLocaleString('en-US')}, ${sgn(pnlPct)}${pnlPct.toFixed(1)}%)</span>`;
   document.getElementById('vr-eval').innerHTML =
     `${fmtMoney(L.eval)} <span class="sub">${L.qty}주 × $${(L.price || 0).toFixed(2)}</span>`;
   // 2026-12-04: 현금 = VR Pool(V·한도 계산용 장부) + 적립 대기금(사이클마다 적립금만큼 VR Pool로 넘어감)
@@ -600,7 +604,7 @@ function renderVR() {
         { label: '밴드상단', data: h.map(x => x.hi), borderWidth: 0, pointRadius: 0, fill: '-1', backgroundColor: 'rgba(138,127,214,0.15)', _band: true },
         { label: 'V', data: h.map(x => x.v), borderColor: '#8a7fd6', borderWidth: 1.2, borderDash: [4,3], pointRadius: 0, stepped: true },
         { label: '평가금', data: h.map(x => x.eval), borderColor: '#c9a227', borderWidth: 1.5, pointRadius: h.length < 30 ? 2 : 0, tension: 0.2 },
-        { label: '총자산', data: h.map(x => x.total), borderColor: '#4fb3a5', borderWidth: 1, pointRadius: 0, tension: 0.2 },
+        { label: '총자산', data: h.map(bookOf), borderColor: '#4fb3a5', borderWidth: 1, pointRadius: 0, tension: 0.2 },
         { label: '원금', data: h.map(x => x.principal), borderColor: '#8b909c', borderWidth: 1, borderDash: [2,2], pointRadius: 0, stepped: true },
       ]
     },
