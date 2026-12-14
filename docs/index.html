@@ -666,7 +666,8 @@ fetch('./data.json?_=' + Date.now())
     // 2026-12-03: VR(메리츠 TQQQ) 계좌도 해외 총자산에 합산(토스→메리츠 이체가 총자산에서 상쇄되도록)
     const vrLatest = (data.vr && data.vr.latest) || null;
     const vrTotal = vrLatest ? vrLatest.total : 0;
-    const grandTotalUsd = dsufTossTotalInvest + pdP458DsufOnly + vrTotal;
+    // 2026-12-15 사용자: 상단 총자산 = acct.xlsx 합계(최근 행의 p458+dSuf+dSuf(Toss)+VR)와 같게.
+    const grandTotalUsd = pdLatest ? pdLatest.total : (dsufTossTotalInvest + pdP458DsufOnly + vrTotal);
     const grandEl = document.getElementById('grand-total');
 
     // 전일 대비 변동분: 각 계좌 히스토리의 마지막 두 스냅샷 차이를 더함
@@ -681,7 +682,9 @@ fetch('./data.json?_=' + Date.now())
       : 0;
     const vrHist = (data.vr && data.vr.history) || [];
     const vrDelta = vrHist.length >= 2 ? vrHist[vrHist.length - 1].total - vrHist[vrHist.length - 2].total : 0;
-    const grandDelta = dsufTossDelta + pdDelta + vrDelta;
+    const grandDelta = pdLatestRaw.length >= 2
+      ? pdLatestRaw[pdLatestRaw.length - 1].total - pdLatestRaw[pdLatestRaw.length - 2].total
+      : (dsufTossDelta + pdDelta + vrDelta);
     const deltaSign = grandDelta > 0 ? '+' : '';
     // 국내 증시 관행: 상승(+)은 빨강, 하락(-)은 파랑
     const deltaColor = grandDelta > 0 ? 'var(--red)' : (grandDelta < 0 ? 'var(--blue)' : 'var(--text-dim)');
