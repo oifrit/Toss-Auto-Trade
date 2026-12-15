@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T07:29:39.153255",
+  "updated_at": "2026-12-15T18:35:21.195884",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -307,8 +307,8 @@
       "label": "dSuf(Toss)",
       "total_invest": 5295.7,
       "total_bought": 3046.43,
-      "cash": 2249.27,
-      "pending_amount": 0.0,
+      "cash": 0,
+      "pending_amount": 2418.41,
       "buffer_usd": 100,
       "tiers": [
         {
@@ -319,10 +319,11 @@
           "_hold_limit_at_buy": 10,
           "sell_target": 48.415,
           "order_id": "v8SiG69WslKaUoPBbT-4GyEYGWt2sv6uUKYFHQoGfAY-T88wS9c4K8OZfl_FxG2M",
-          "pending_sell_order_id": null,
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G2quxDbecHtB3QLp83Q8j3UhKlEna6fwnJ-1yDRahDw5",
           "t1_chased": false,
           "t1_virt": 108.04,
-          "held_days": 8
+          "held_days": 8,
+          "pending_sell_is_moc": false
         },
         {
           "quantity": 28.0,
@@ -332,8 +333,9 @@
           "_hold_limit_at_buy": 10,
           "sell_target": 43.93,
           "order_id": "v8SiG69WslKaUoPBbT-4Gwm-MPr1xHBoZ-_PwPayheyguE37-X6z2CsoquUHFF-z",
-          "pending_sell_order_id": null,
-          "held_days": 6
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G2quxDbecHtB3QLp83Q8j3XwQi--2rg1p_zlfhSZlSGz",
+          "held_days": 6,
+          "pending_sell_is_moc": false
         },
         {
           "quantity": 63.0,
@@ -343,11 +345,19 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 32.8597,
           "order_id": "v8SiG69WslKaUoPBbT-4G_DFNNF--oK2osVjmw1neG7Yjxd0s-S1A05ZnLHlsh7J",
-          "pending_sell_order_id": null,
-          "held_days": 0
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G2quxDbecHtB3QLp83Q8j3WX0RCtiU5pj6qWLWTk6RZ2",
+          "held_days": 0,
+          "pending_sell_is_moc": false
         }
       ],
-      "pending_order": null
+      "pending_order": {
+        "order_id": "v8SiG69WslKaUoPBbT-4G2quxDbecHtB3QLp83Q8j3U2gKvsGcHPLUa7oLvWmh_r",
+        "quantity": 75,
+        "order_price_used": 32.2455,
+        "mode": "S",
+        "hold_limit_at_buy": 3,
+        "sell_rate_at_buy": 0.07
+      }
     }
   },
   "p458dsuf": {
@@ -3250,7 +3260,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1327.0,
+  "usd_krw_rate": 1341.72,
   "vr": {
     "history": [
       {
