@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:05:09.433110",
+  "updated_at": "2026-12-17T18:35:23.706508",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -327,10 +327,11 @@
           "_hold_limit_at_buy": 10,
           "sell_target": 48.415,
           "order_id": "v8SiG69WslKaUoPBbT-4GyEYGWt2sv6uUKYFHQoGfAY-T88wS9c4K8OZfl_FxG2M",
-          "pending_sell_order_id": null,
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G3KQ4RXXyhuZdQEsrebfKBq-jU0atXu34Haq953M6UMr",
           "t1_chased": false,
           "t1_virt": 108.04,
-          "held_days": 10
+          "held_days": 10,
+          "pending_sell_is_moc": true
         },
         {
           "quantity": 28.0,
@@ -340,8 +341,9 @@
           "_hold_limit_at_buy": 10,
           "sell_target": 43.93,
           "order_id": "v8SiG69WslKaUoPBbT-4Gwm-MPr1xHBoZ-_PwPayheyguE37-X6z2CsoquUHFF-z",
-          "pending_sell_order_id": null,
-          "held_days": 8
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G3KQ4RXXyhuZdQEsrebfKBocduoFBvJnCu6UYrjC8L2S",
+          "held_days": 8,
+          "pending_sell_is_moc": false
         }
       ],
       "pending_order": null
@@ -3271,7 +3273,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1358.0,
+  "usd_krw_rate": 1347.8,
   "vr": {
     "history": [
       {
