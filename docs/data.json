@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:05:09.369215",
+  "updated_at": "2026-12-20T06:55:06.780318",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -317,6 +317,10 @@
         },
         {
           "date": "2026-12-19",
+          "total_assets": 6297.48
+        },
+        {
+          "date": "2026-12-20",
           "total_assets": 6297.48
         }
       ],
@@ -3290,7 +3294,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1346.9,
+  "usd_krw_rate": 1347.9,
   "vr": {
     "history": [
       {
