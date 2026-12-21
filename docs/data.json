@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T18:35:14.394200",
+  "updated_at": "2026-12-22T06:55:07.405874",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -326,13 +326,17 @@
         {
           "date": "2026-12-21",
           "total_assets": 6297.48
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 6296.11
         }
       ],
       "label": "dSuf(Toss)",
-      "total_invest": 6297.48,
-      "total_bought": 588.51,
-      "cash": 4235.43,
-      "pending_amount": 1473.54,
+      "total_invest": 6296.11,
+      "total_bought": 1959.95,
+      "cash": 4336.16,
+      "pending_amount": 0.0,
       "buffer_usd": 100,
       "tiers": [
         {
@@ -343,19 +347,22 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 48.4389,
           "order_id": "v8SiG69WslKaUoPBbT-4G0HzSPxpgSkKCoGVWcqN_YtpTtPrcW2ncymrmUA0R6lN",
-          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4Gz2NDFEjIMIfI4O4DmN4rBY8XGsBDG0XP66iYlgITRrC",
-          "held_days": 0,
-          "pending_sell_is_moc": false
+          "pending_sell_order_id": null,
+          "held_days": 1
+        },
+        {
+          "quantity": 31.0,
+          "buy_price": 44.24,
+          "buy_date": "2026-12-21",
+          "mode": "S",
+          "_hold_limit_at_buy": 3,
+          "sell_target": 47.3368,
+          "order_id": "v8SiG69WslKaUoPBbT-4Gz2NDFEjIMIfI4O4DmN4rBaTONbSb9_mdOjmbq_dNkBr",
+          "pending_sell_order_id": null,
+          "held_days": 0
         }
       ],
-      "pending_order": {
-        "order_id": "v8SiG69WslKaUoPBbT-4Gz2NDFEjIMIfI4O4DmN4rBaTONbSb9_mdOjmbq_dNkBr",
-        "quantity": 31,
-        "order_price_used": 47.5335,
-        "mode": "S",
-        "hold_limit_at_buy": 3,
-        "sell_rate_at_buy": 0.07
-      }
+      "pending_order": null
     }
   },
   "p458dsuf": {
@@ -3306,7 +3313,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1335.44,
+  "usd_krw_rate": 1332.9,
   "vr": {
     "history": [
       {
