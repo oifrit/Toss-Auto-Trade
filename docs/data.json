@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:05:09.699657",
+  "updated_at": "2026-12-29T18:35:20.667411",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -363,8 +363,8 @@
       "label": "dSuf(Toss)",
       "total_invest": 6260.19,
       "total_bought": 4788.38,
-      "cash": 1471.81,
-      "pending_amount": 0.0,
+      "cash": 223.21,
+      "pending_amount": 1248.6,
       "buffer_usd": 100,
       "tiers": [
         {
@@ -376,7 +376,9 @@
           "sell_target": 40.8205,
           "order_id": "v8SiG69WslKaUoPBbT-4G8rWsDsBINV3aNYG6luFfvPqXXPeLHK577pXoBA6IzgE",
           "pending_sell_order_id": null,
-          "held_days": 3
+          "held_days": 3,
+          "pending_net": true,
+          "net_level": 0
         },
         {
           "quantity": 21.0,
@@ -386,8 +388,9 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 42.8535,
           "order_id": "v8SiG69WslKaUoPBbT-4G-nbIHiXyaTsY-wKxYlHhN09H3lMgVN19sjDuxMqS0C9",
-          "pending_sell_order_id": null,
-          "held_days": 2
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G5JJE0P4Eu4YNXtI6OsbHHKFyjFmhZCZJj9zCwSySsav",
+          "held_days": 2,
+          "pending_sell_is_moc": false
         },
         {
           "quantity": 12.0,
@@ -397,11 +400,20 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 42.4148,
           "order_id": "NET",
-          "pending_sell_order_id": null,
-          "held_days": 0
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4G5JJE0P4Eu4YNXtI6OsbHHIf3QEh1MZaYbhhiWjlGzqm",
+          "held_days": 0,
+          "pending_sell_is_moc": false
         }
       ],
-      "pending_order": null
+      "pending_order": {
+        "order_id": null,
+        "net": true,
+        "quantity": 30,
+        "order_price_used": 41.62,
+        "mode": "S",
+        "hold_limit_at_buy": 3,
+        "sell_rate_at_buy": 0.07
+      }
     }
   },
   "p458dsuf": {
@@ -3420,7 +3432,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1340.5,
+  "usd_krw_rate": 1331.95,
   "vr": {
     "history": [
       {
