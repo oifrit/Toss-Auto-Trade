@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:05:08.653423",
+  "updated_at": "2026-12-31T18:35:21.148412",
   "accounts": {
     "dsuf_toss": {
       "history": [
@@ -371,8 +371,8 @@
       "label": "dSuf(Toss)",
       "total_invest": 5916.73,
       "total_bought": 4779.48,
-      "cash": 1137.25,
-      "pending_amount": 0.0,
+      "cash": 0,
+      "pending_amount": 1190.11,
       "buffer_usd": 100,
       "tiers": [
         {
@@ -383,8 +383,9 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 42.4148,
           "order_id": "NET",
-          "pending_sell_order_id": null,
-          "held_days": 2
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4GxexH4kwFzSe0nd0KRSeSabkW5ovJWvWVV1H5-o3umL9",
+          "held_days": 2,
+          "pending_sell_is_moc": false
         },
         {
           "quantity": 30.0,
@@ -394,8 +395,9 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 39.804,
           "order_id": "NET",
-          "pending_sell_order_id": null,
-          "held_days": 1
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4GxexH4kwFzSe0nd0KRSeSaaurpsvb7TWjdALZMn1E6_4",
+          "held_days": 1,
+          "pending_sell_is_moc": false
         },
         {
           "quantity": 90.0,
@@ -405,11 +407,19 @@
           "_hold_limit_at_buy": 3,
           "sell_target": 37.8994,
           "order_id": "NET",
-          "pending_sell_order_id": null,
-          "held_days": 0
+          "pending_sell_order_id": "v8SiG69WslKaUoPBbT-4GxexH4kwFzSe0nd0KRSeSab_njlB0OlqFj_35lV-h6iV",
+          "held_days": 0,
+          "pending_sell_is_moc": false
         }
       ],
-      "pending_order": null
+      "pending_order": {
+        "order_id": "v8SiG69WslKaUoPBbT-4GxexH4kwFzSe0nd0KRSeSabLhVilHMPQqh-gErFbFRgR",
+        "quantity": 32,
+        "order_price_used": 37.191,
+        "mode": "S",
+        "hold_limit_at_buy": 3,
+        "sell_rate_at_buy": 0.07
+      }
     }
   },
   "p458dsuf": {
@@ -3452,7 +3462,7 @@
       }
     ]
   },
-  "usd_krw_rate": 1337.0,
+  "usd_krw_rate": 1333.52,
   "vr": {
     "history": [
       {
