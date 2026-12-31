@@ -3817,21 +3817,33 @@
         "hi": 625.88,
         "principal": 590.1,
         "close": 51.82
+      },
+      {
+        "date": "2026-12-31",
+        "total": 598.03,
+        "book": 593.0,
+        "eval": 500.5,
+        "cash": 97.53,
+        "v": 544.24,
+        "lo": 462.6,
+        "hi": 625.88,
+        "principal": 590.1,
+        "close": 50.05
       }
     ],
     "latest": {
-      "date": "2026-12-30",
-      "qty": 9,
-      "avg": 49.49,
-      "price": 51.82,
-      "eval": 466.38,
-      "cash": 147.61,
-      "total": 613.99,
+      "date": "2026-12-31",
+      "qty": 10,
+      "avg": 49.55,
+      "price": 50.05,
+      "eval": 500.5,
+      "cash": 97.53,
+      "total": 598.03,
       "v": 544.24,
       "band": 0.15,
-      "budget_left": 57.4,
-      "prepaid": 53.08,
-      "vpool": 94.53,
+      "budget_left": 7.35,
+      "prepaid": 53.05,
+      "vpool": 44.48,
       "flow_accum": 0.0,
       "principal": 590.1,
       "cycle_start": "2026-12-28",
@@ -3839,8 +3851,8 @@
       "pool_limit": 0.75,
       "g": 10,
       "deposit": 100,
-      "book": 593.03
+      "book": 593.0
     },
-    "updated_at": "2026-12-31T07:05:11.736970"
+    "updated_at": "2027-01-01T07:05:12.744771"
   }
 }
